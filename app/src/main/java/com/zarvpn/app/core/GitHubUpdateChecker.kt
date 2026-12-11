@@ -24,8 +24,8 @@ data class AppUpdateInfo(
  */
 object GitHubUpdateChecker {
 
-    private const val LATEST_RELEASE_API = "https://api.github.com/repos/zarvpn/zarvpn/releases/latest"
-    private const val FALLBACK_RELEASE_PAGE = "https://github.com/zarvpn/zarvpn/releases/latest"
+    private const val LATEST_RELEASE_API = "https://api.github.com/repos/zarvpn/zarvpnapp/releases/latest"
+    private const val FALLBACK_RELEASE_PAGE = "https://github.com/zarvpn/zarvpnapp/releases/latest"
 
     fun isNewerVersion(remoteTag: String, currentVersion: String): Boolean {
         val r = parseSemver(remoteTag)
@@ -90,7 +90,7 @@ object GitHubUpdateChecker {
                         val name = json.get("name")?.takeIf { !it.isJsonNull }?.asString?.trim()
                             ?.takeIf { it.isNotBlank() } ?: "نسخه جدید ZarVPN v$normalizedLatest"
                         val htmlUrl = json.get("html_url")?.takeIf { !it.isJsonNull }?.asString?.trim()
-                            ?.takeIf { it.startsWith("https://github.com/zarvpn/zarvpn") }
+                            ?.takeIf { it.startsWith("https://github.com/zarvpn/zarvpnapp") }
                             ?: FALLBACK_RELEASE_PAGE
                         return@withContext AppUpdateInfo(
                             latestVersion = normalizedLatest,

@@ -1809,7 +1809,7 @@ function bindEvents() {
 
   // GitHub Update Popup actions
   document.getElementById('updateDownloadBtn').onclick = async () => {
-    const url = pendingUpdateInfo?.releaseUrl || 'https://github.com/zarvpn/zarvpn/releases/latest';
+    const url = pendingUpdateInfo?.releaseUrl || 'https://github.com/zarvpn/zarvpnapp/releases/latest';
     document.getElementById('updateAlertDialog').close();
     await window.zarApi.openExternal(url);
   };

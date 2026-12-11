@@ -5,8 +5,8 @@ const https = require('https');
 const tls = require('tls');
 const { LOCAL_HTTP_PORT } = require('./xrayConfigBuilder');
 
-const LATEST_API_URL = 'https://api.github.com/repos/zarvpn/zarvpn/releases/latest';
-const FALLBACK_URL = 'https://github.com/zarvpn/zarvpn/releases/latest';
+const LATEST_API_URL = 'https://api.github.com/repos/zarvpn/zarvpnapp/releases/latest';
+const FALLBACK_URL = 'https://github.com/zarvpn/zarvpnapp/releases/latest';
 
 function parseSemver(raw) {
   const clean = String(raw || '').trim().replace(/^v/i, '').split('-')[0];
@@ -119,7 +119,7 @@ async function checkLatestRelease(currentVersion, useLocalProxy = false) {
         return { hasUpdate: false, currentVersion, latestVersion };
       }
       const rawUrl = String(json.html_url || '').trim();
-      const releaseUrl = rawUrl.startsWith('https://github.com/zarvpn/zarvpn') ? rawUrl : FALLBACK_URL;
+      const releaseUrl = rawUrl.startsWith('https://github.com/zarvpn/zarvpnapp') ? rawUrl : FALLBACK_URL;
       return {
         hasUpdate: true,
         currentVersion,
