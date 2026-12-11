@@ -1,0 +1,14 @@
+-keep class libv2ray.** { *; }
+-keep class go.** { *; }
+-keep class hev.htproxy.** { *; }
+-keep class com.zarvpn.app.data.model.** { *; }
+-keep class com.zarvpn.app.data.DirectBypassPreset { *; }
+-keep class com.zarvpn.app.data.DirectBypassCategory { *; }
+-keep class com.journeyapps.barcodescanner.** { *; }
+-keep class com.google.zxing.** { *; }
+-keepattributes Signature
+-keepattributes *Annotation*
+-keepattributes InnerClasses
+-dontwarn okhttp3.**
+-dontwarn okio.**
+-dontwarn javax.annotation.**

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ZarVPN</string>
+    <string name="vpn_notification_channel">وضعیت اتصال ZarVPN</string>
+    <string name="vpn_notification_desc">نمایش وضعیت اتصال، سرور فعال و سرعت انتقال ترافیک</string>
+    <string name="widget_description">نوار کلاسیک (۴×۱) — وضعیت اتصال، سرور، حجم و دکمه قطع و وصل</string>
+    <string name="widget_label_classic">ZarVPN · نوار کلاسیک</string>
+    <string name="widget_label_orb">ZarVPN · دکمه دایره‌ای</string>
+    <string name="widget_orb_description">دکمه دایره‌ای مینی‌مال (۲×۲) — دکمه پاور نئونی درخشان برای قطع و وصل سریع</string>
+    <string name="widget_label_dashboard">ZarVPN · داشبورد کامل</string>
+    <string name="widget_dashboard_description">داشبورد کامل (۴×۲) — وضعیت، پینگ، موقعیت خروجی و نوار پیشرفت حجم اشتراک</string>
+    <string name="widget_label_glass">ZarVPN · کپسول شیشه‌ای</string>
+    <string name="widget_glass_description">کپسول شیشه‌ای نیمه‌شفاف (۴×۱) — طراحی مینیمال گرد با دکمه پاور دایره‌ای</string>
+</resources>

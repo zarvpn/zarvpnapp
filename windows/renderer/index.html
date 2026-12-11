@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self';" />
+  <title>ZarVPN</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="window-frame">
+    <!-- Custom Frameless Glass Titlebar -->
+    <header class="titlebar">
+      <div class="titlebar-brand">
+        <img src="../assets/icon.png" alt="ZarVPN" class="titlebar-logo" />
+        <span class="titlebar-title">ZarVPN</span>
+        <span id="titlebarStatusDot" class="titlebar-dot state-disconnected" title="وضعیت اتصال"></span>
+      </div>
+
+      <div class="titlebar-actions">
+        <button id="quickThemeBtn" class="tb-btn" type="button" title="تغییر تم تاریک / روشن" aria-label="تغییر تم">
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <div class="tb-sep"></div>
+        <button id="winMinBtn" class="tb-btn" type="button" title="کوچک‌سازی" aria-label="کوچک‌سازی">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"></path></svg>
+        </button>
+        <button id="winMaxBtn" class="tb-btn" type="button" title="بزرگ‌نمایی" aria-label="بزرگ‌نمایی">
+          <svg id="maxIconSquare" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg>
+          <svg id="maxIconRestore" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="5" y="8" width="11" height="11" rx="1.8"></rect><path d="M8 8V6.5A1.5 1.5 0 0 1 9.5 5H17.5A1.5 1.5 0 0 1 19 6.5V14.5A1.5 1.5 0 0 1 17.5 16H16"></path></svg>
+        </button>
+        <button id="winCloseBtn" class="tb-btn tb-close" type="button" title="بستن" aria-label="بستن">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-shell">
+      <!-- Responsive Sidebar (Full Rail -> Icon Rail -> Mobile Bottom Bar) -->
+      <aside class="sidebar">
+        <div class="brand-header">
+          <div class="brand-logo-ring">
+            <img src="../assets/icon.png" alt="ZarVPN" class="brand-logo" />
+          </div>
+          <div class="brand-text">
+            <h1>ZarVPN</h1>
+            <span class="brand-sub" data-i18n="brandSub">کلاینت امن Xray ویندوز</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="منوی اصلی">
+          <button class="nav-item active" data-tab="home" title="خانه">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5"></path>
+              <path d="M5.5 9.5V20a1 1 0 0 0 1 1h4v-6h3v6h4a1 1 0 0 0 1-1V9.5"></path>
+            </svg>
+            <span class="nav-label" data-i18n="navHome">خانه</span>
+          </button>
+
+          <button class="nav-item" data-tab="subscriptions" title="اشتراک‌ها و سرورها">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="6" rx="2"></rect>
+              <rect x="3" y="14" width="18" height="6" rx="2"></rect>
+              <path d="M7 7h.01M7 17h.01"></path>
+            </svg>
+            <span class="nav-label" data-i18n="navSubs">اشتراک‌ها و سرورها</span>
+          </button>
+
+          <button class="nav-item" data-tab="direct" title="عبور مستقیم سایت‌ها">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3.6 9h16.8M3.6 15h16.8"></path>
+              <path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"></path>
+            </svg>
+            <span class="nav-label" data-i18n="navDirect">عبور مستقیم سایت‌ها</span>
+          </button>
+
+          <button class="nav-item" data-tab="tools" title="تست سرعت و عیب‌یابی">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 14l4-4"></path>
+              <path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
+              <circle cx="12" cy="14" r="2"></circle>
+            </svg>
+            <span class="nav-label" data-i18n="navTools">تست سرعت و عیب‌یابی</span>
+          </button>
+
+          <button class="nav-item" data-tab="settings" title="تنظیمات">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span class="nav-label" data-i18n="navSettings">تنظیمات</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div id="adminBadge" class="admin-pill hidden" data-i18n="adminReady">دسترسی مدیر فعال · TUN آماده</div>
+          <div class="version-line">
+            <span id="appVersionLabel">v1.0.0</span>
+            <span>·</span>
+            <span id="xrayVersionLabel">Xray-core</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Scrollable Dashboard -->
+      <main class="main-content">
+        <div class="ambient-glow" aria-hidden="true"></div>
+
+        <!-- HOME TAB -->
+        <section id="tab-home" class="tab-panel active">
+          <div class="home-layout">
+            <!-- Centered Connection Mode Bar -->
+            <div class="home-top-bar">
+              <div class="mode-switcher" role="group" aria-label="حالت اتصال">
+                <button id="modeSystemProxyBtn" class="mode-btn active" data-mode="system_proxy" type="button">
+                  <span class="mode-title" data-i18n="modeProxyTitle">پروکسی سیستم</span>
+                  <small data-i18n="modeProxySub">مرورگرها و تلگرام</small>
+                </button>
+                <button id="modeTunBtn" class="mode-btn" data-mode="tun" type="button">
+                  <span class="mode-title" data-i18n="modeTunTitle">حالت TUN</span>
+                  <small data-i18n="modeTunSub">کل سیستم و بازی‌ها</small>
+                </button>
+              </div>
+              <div id="homeStaticBadge" class="static-badge hidden">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="13" height="13"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+                <span data-i18n="staticIp">IP ثابت</span>
+              </div>
+            </div>
+
+            <!-- Hero Connect Power Core -->
+            <div class="hero-section">
+              <div id="connectBtnWrap" class="connect-hero-wrap state-disconnected">
+                <div class="hero-aura"></div>
+                <div class="hero-orbit"></div>
+                <div class="hero-halo"></div>
+                <button id="connectHeroBtn" class="hero-core" type="button">
+                  <svg class="power-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M12 2.5v9.5"></path>
+                    <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+                  </svg>
+                  <span id="heroBtnLabel">اتصال</span>
+                </button>
+              </div>
+
+              <div id="statusPill" class="status-pill state-disconnected">
+                <span class="status-dot"></span>
+                <span id="statusDetailText">اتصال برقرار نیست</span>
+              </div>
+
+              <div id="sessionTimer" class="session-timer hidden">مدت اتصال: ۰۰:۰۰:۰۰</div>
+
+              <div id="adminTunBanner" class="inline-warn-card hidden">
+                <div class="warn-text" data-i18n="adminTunWarn">برای فعال‌سازی حالت TUN (کل سیستم و بازی‌ها) برنامه باید با دسترسی مدیر ویندوز (Administrator) اجرا شود.</div>
+                <button id="relaunchAdminBtn" class="btn btn-amber btn-sm" type="button" data-i18n="relaunchAdminBtn">اجرای مجدد با دسترسی مدیر</button>
+              </div>
+            </div>
+
+            <!-- Live Telemetry Card -->
+            <div id="telemetryCard" class="card glass-card telemetry-card hidden">
+              <div class="telemetry-grid">
+                <div class="telemetry-cell">
+                  <span class="telemetry-label down" data-i18n="downloadLbl">↓ دانلود</span>
+                  <strong id="downSpeedVal" class="speed-val">0 B/s</strong>
+                  <small id="downTotalVal" class="muted">۰ بایت</small>
+                </div>
+                <div class="telemetry-divider"></div>
+                <div class="telemetry-cell">
+                  <span class="telemetry-label up" data-i18n="uploadLbl">↑ آپلود</span>
+                  <strong id="upSpeedVal" class="speed-val">0 B/s</strong>
+                  <small id="upTotalVal" class="muted">۰ بایت</small>
+                </div>
+              </div>
+              <div id="exitLocRow" class="exit-loc-row hidden">
+                <span class="muted" data-i18n="verifiedExitLoc">موقعیت خروجی تاییدشده:</span>
+                <strong id="exitLocVal" class="loc-val"></strong>
+              </div>
+              <div id="staticDriftBox" class="drift-box hidden">
+                <p id="staticDriftText"></p>
+                <button id="acceptDriftBtn" class="btn btn-amber btn-sm" type="button" data-i18n="acceptDriftBtn">تایید همین کشور و شهر به عنوان موقعیت ثابت</button>
+              </div>
+            </div>
+
+            <!-- Responsive Dashboard Cards Grid -->
+            <div class="home-cards-grid">
+              <!-- Selected Server Card -->
+              <div id="selectedServerCard" class="card glass-card server-summary-card clickable hidden">
+                <div class="server-flag-box" id="selectedServerFlag">🌐</div>
+                <div class="server-summary-info">
+                  <span class="muted small-label" data-i18n="selectedServer">سرور انتخاب‌شده</span>
+                  <strong id="selectedServerName" class="ellipsis"></strong>
+                  <div class="server-meta-row">
+                    <span id="selectedServerCountry" class="muted small-label ellipsis"></span>
+                    <span id="selectedServerProto" class="chip chip-cyan"></span>
+                    <span id="selectedServerStaticChip" class="chip chip-emerald hidden" data-i18n="staticIp">IP ثابت</span>
+                  </div>
+                </div>
+                <div class="server-summary-end">
+                  <span id="selectedServerPing" class="ping-badge">—</span>
+                  <span class="change-link" data-i18n="changeLink">تغییر ›</span>
+                </div>
+              </div>
+
+              <!-- Active Subscription Quota Card -->
+              <div id="activeSubCard" class="card glass-card quota-card hidden">
+                <div class="quota-header">
+                  <div class="quota-title-col">
+                    <strong id="activeSubName" class="ellipsis">اشتراک من</strong>
+                    <span id="activeSubUpdated" class="muted small-label"></span>
+                  </div>
+                  <button id="activeSubRefreshBtn" class="btn btn-tonal btn-sm" type="button" data-i18n="updateSub">آپدیت اشتراک</button>
+                </div>
+                <div id="activeSubVolumeText" class="quota-sentence"></div>
+                <div id="activeSubProgressWrap" class="progress-track">
+                  <div id="activeSubProgressBar" class="progress-fill"></div>
+                </div>
+                <div class="quota-footer">
+                  <span id="activeSubDaysText" class="days-text"></span>
+                  <span id="activeSubExpiryText" class="muted small-label"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Clean Empty Onboarding Card -->
+            <div id="emptyOnboardingCard" class="card glass-card onboarding-card hidden">
+              <h3 data-i18n="emptyTitle">هنوز اشتراک یا کانفیگی اضافه نکرده‌اید</h3>
+              <p class="muted" data-i18n="emptyBody">لینک اشتراک یا کانفیگ خود را کپی کنید و با یک کلیک وارد برنامه نمایید.</p>
+              <div class="proto-pills-row" dir="ltr">
+                <span class="proto-pill">VLESS</span>
+                <span class="proto-pill">VMess</span>
+                <span class="proto-pill">Trojan</span>
+                <span class="proto-pill">Hysteria2</span>
+                <span class="proto-pill">WireGuard</span>
+                <span class="proto-pill">SS-2022</span>
+                <span class="proto-pill">SOCKS5</span>
+                <span class="proto-pill">Xray JSON</span>
+              </div>
+              <div class="onboarding-actions">
+                <button id="homeImportClipBtn" class="btn btn-primary" type="button" data-i18n="importClipboard">افزودن از کلیپ‌بورد</button>
+                <button id="homeManualAddBtn" class="btn btn-outline" type="button" data-i18n="manualAdd">افزودن دستی لینک</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SUBSCRIPTIONS TAB -->
+        <section id="tab-subscriptions" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2 data-i18n="navSubs">اشتراک‌ها و سرورها</h2>
+              <p id="subsSummarySubtitle" class="muted small-label">۰ اشتراک · ۰ سرور</p>
+            </div>
+            <div class="header-actions">
+              <button id="subImportClipBtn" class="btn btn-primary btn-sm" type="button" data-i18n="importClipboard">افزودن از کلیپ‌بورد</button>
+              <button id="subManualAddBtn" class="btn btn-outline btn-sm" type="button" data-i18n="manualAddShort">افزودن دستی</button>
+              <button id="subRefreshAllBtn" class="btn btn-tonal btn-sm" type="button" data-i18n="refreshAll">آپدیت همه</button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <button id="testAllBtn" class="btn btn-tonal btn-sm" type="button" data-i18n="testAll">تست پینگ همه</button>
+            <button id="sortPingChip" class="filter-chip" type="button" data-i18n="sortPing">مرتب‌سازی پینگ</button>
+            <button id="onlyFavChip" class="filter-chip" type="button" data-i18n="onlyFav">علاقه‌مندی‌ها ★</button>
+            <input id="serverSearchInput" type="search" class="search-input" data-i18n-placeholder="searchServersPh" placeholder="جستجوی نام سرور، کشور یا پروتکل..." />
+          </div>
+
+          <div id="subsContainer" class="subs-list"></div>
+        </section>
+
+        <!-- DIRECT BYPASS TAB -->
+        <section id="tab-direct" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2 data-i18n="directTitle">عبور مستقیم سایت‌ها و بانک‌ها</h2>
+              <p class="muted small-label" data-i18n="directSub">سایت‌های انتخاب‌شده بدون VPN باز می‌شوند (پس از تغییر، یک‌بار اتصال را قطع و وصل کنید)</p>
+            </div>
+            <label class="switch-inline">
+              <input type="checkbox" id="directBypassMasterToggle" class="toggle-check" />
+              <span data-i18n="enabledLbl">فعال باشد</span>
+            </label>
+          </div>
+
+          <div class="card glass-card custom-domain-card">
+            <div class="custom-domain-row">
+              <input id="customDomainInput" type="text" class="text-input" dir="ltr" data-i18n-placeholder="customDomainPh" placeholder="مثلاً: mybank.ir یا custom-site.com" />
+              <button id="addCustomDomainBtn" class="btn btn-primary btn-sm" type="button" data-i18n="addCustomDomainBtn">افزودن سایت شخصی</button>
+            </div>
+            <div id="customDomainsChips" class="chips-wrap"></div>
+          </div>
+
+          <div class="filter-bar">
+            <input id="presetSearchInput" type="search" class="search-input" data-i18n-placeholder="searchPresetsPh" placeholder="جستجو در بانک‌ها و سایت‌های معروف..." />
+          </div>
+
+          <div id="directPresetsList" class="presets-container"></div>
+        </section>
+
+        <!-- TOOLS TAB -->
+        <section id="tab-tools" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2 data-i18n="toolsTitle">تست سرعت، عیب‌یابی و گزارش هسته</h2>
+              <p class="muted small-label" data-i18n="toolsSub">ابزارهای بررسی کیفیت اتصال و رفع مشکل</p>
+            </div>
+          </div>
+
+          <div class="tools-grid">
+            <div class="card glass-card tool-card">
+              <div class="tool-card-head">
+                <h3 data-i18n="speedTestTitle">تست سرعت (Speed Test)</h3>
+                <span id="stModeBadge" class="chip chip-cyan" data-i18n="readyBadge">آماده</span>
+              </div>
+              <div class="speed-metrics">
+                <div class="metric-box">
+                  <span class="muted small-label" data-i18n="downMbps">دانلود (Mbps)</span>
+                  <strong id="stDownVal" class="metric-num emerald">0.0</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="muted small-label" data-i18n="upMbps">آپلود (Mbps)</span>
+                  <strong id="stUpVal" class="metric-num cyan">0.0</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="muted small-label" data-i18n="pingJitter">پینگ / جیتر</span>
+                  <strong id="stPingVal" class="metric-num">—</strong>
+                </div>
+              </div>
+              <div class="progress-track">
+                <div id="stProgressBar" class="progress-fill" style="width:0%"></div>
+              </div>
+              <div id="stQualityBox" class="speed-quality-box hidden"></div>
+              <p id="stPhaseText" class="muted small-label" data-i18n="speedHint">دارای پیش‌گرمایش اتصال برای دقت بالا؛ برای سنجش سرعت شروع را بزنید.</p>
+              <div class="tool-actions">
+                <button id="startSpeedTestBtn" class="btn btn-primary btn-sm" type="button" data-i18n="startSpeedBtn">شروع تست سرعت</button>
+                <button id="stopSpeedTestBtn" class="btn btn-outline btn-sm hidden" type="button" data-i18n="stopBtn">توقف</button>
+              </div>
+            </div>
+
+            <div class="card glass-card tool-card">
+              <div class="tool-card-head">
+                <h3 data-i18n="diagTitle">چرا وصل نمی‌شم؟ (عیب‌یابی ۵ مرحله‌ای)</h3>
+                <button id="runDiagBtn" class="btn btn-tonal btn-sm" type="button" data-i18n="startDiagBtn">شروع بررسی</button>
+              </div>
+              <div id="diagStepsList" class="diag-steps">
+                <p class="muted small-label" data-i18n="diagHint">بررسی گام‌به‌گام اینترنت، سلامت DNS، اعتبار اشتراک، دسترسی سرور و عبور واقعی ترافیک.</p>
+              </div>
+              <div id="diagVerdictBox" class="diag-verdict hidden">
+                <strong id="diagOverall"></strong>
+                <p id="diagAction" class="muted small-label"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card glass-card logs-card">
+            <div class="tool-card-head">
+              <h3 data-i18n="logsTitle">گزارش فنی هسته Xray (Logs)</h3>
+              <div class="header-actions">
+                <button id="copyLogsBtn" class="btn btn-outline btn-sm" type="button" data-i18n="copyLogsBtn">کپی لاگ</button>
+                <button id="clearLogsBtn" class="btn btn-outline btn-sm" type="button" data-i18n="clearLogsBtn">پاک کردن</button>
+              </div>
+            </div>
+            <pre id="logsPre" class="logs-pre" dir="ltr">لاگی ثبت نشده است.</pre>
+          </div>
+        </section>
+
+        <!-- SETTINGS TAB (Clean Collapsible Accordions + LAN VPN Share + 3 Languages) -->
+        <section id="tab-settings" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2 data-i18n="settingsTitle">تنظیمات</h2>
+              <p class="muted small-label" data-i18n="settingsSub">برای باز کردن تنظیمات هر بخش روی عنوان آن کلیک کنید</p>
+            </div>
+          </div>
+
+          <div class="settings-stack">
+            <!-- Accordion 1: Connection & Routing -->
+            <details class="card glass-card settings-accordion" data-acc="conn">
+              <summary class="accordion-summary">
+                <div class="acc-head-info">
+                  <strong data-i18n="accConnTitle">اتصال و مسیریابی</strong>
+                  <span class="muted small-label" data-i18n="accConnSub">حالت پروکسی/TUN، عبور مستقیم LAN، IP ثابت و DNS</span>
+                </div>
+                <span class="acc-chevron" aria-hidden="true">⌄</span>
+              </summary>
+              <div class="accordion-body">
+                <div class="setting-row">
+                  <div>
+                    <strong data-i18n="setConnMode">حالت اتصال ویندوز</strong>
+                    <p class="muted small-label" data-i18n="setConnModeSub">پروکسی سیستم برای مرورگرها و تلگرام (بدون ادمین)؛ TUN برای بازی‌ها و کل سیستم</p>
+                  </div>
+                  <select id="settingConnMode" class="select-input">
+                    <option value="system_proxy">System Proxy</option>
+                    <option value="tun">TUN (Full System)</option>
+                  </select>
+                </div>
+
+                <div class="setting-row">
+                  <div>
+                    <strong data-i18n="setBypassLan">عبور مستقیم شبکه محلی (LAN)</strong>
+                    <p class="muted small-label" data-i18n="setBypassLanSub">دسترسی مستقیم به مودم و دستگاه‌های شبکه داخلی</p>
+                  </div>
+                  <input type="checkbox" id="settingBypassLan" class="toggle-check" />
+                </div>
+
+                <div class="setting-row">
+                  <div>
+                    <strong data-i18n="setStaticIp">حفظ IP ثابت (موقعیت کشور و شهر)</strong>
+                    <p class="muted small-label" data-i18n="setStaticIpSub">پیش‌فرض خاموش؛ در صورت روشن بودن تغییر کشور/شهر بررسی و هشدار داده می‌شود</p>
+                  </div>
+                  <input type="checkbox" id="settingStaticIp" class="toggle-check" />
+                </div>
+
+                <div class="setting-row">
+                  <div>
+                    <strong data-i18n="setDns">تنظیمات DNS</strong>
+                    <p class="muted small-label" data-i18n="setDnsSub">DNS مورد استفاده در هسته Xray و حالت TUN</p>
+                  </div>
+                  <div class="dns-inputs" dir="ltr">
+                    <input id="settingDns1" type="text" class="text-input sm" placeholder="1.1.1.1" />
+                    <input id="settingDns2" type="text" class="text-input sm" placeholder="8.8.8.8" />
+                    <button id="saveDnsBtn" class="btn btn-tonal btn-sm" type="button" data-i18n="saveBtn">ذخیره</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- Accordion 2: LAN / Hotspot VPN Sharing + Built-in Guide Tab -->
+            <details class="card glass-card settings-accordion" data-acc="lan">
+              <summary class="accordion-summary">
+                <div class="acc-head-info">
+                  <div class="acc-title-row">
+                    <strong data-i18n="accLanTitle">اشتراک‌گذاری VPN روی Wi-Fi و هات‌اسپات (LAN)</strong>
+                    <span id="lanShareStatusBadge" class="chip chip-emerald hidden" data-i18n="onBadge">روشن</span>
+                  </div>
+                  <span class="muted small-label" data-i18n="accLanSub">اشتراک VPN ویندوز روی گوشی اندروید، آیفون، پلی‌استیشن و تلویزیون</span>
+                </div>
+                <span class="acc-chevron" aria-hidden="true">⌄</span>
+              </summary>
+              <div class="accordion-body">
+                <div class="lan-share-tabs">
+                  <button type="button" class="filter-chip active" data-lan-tab="setup" data-i18n="lanTabSetup">راه‌اندازی و IPها</button>
+                  <button type="button" class="filter-chip" data-lan-tab="guide" data-i18n="lanTabGuide">آموزش قدم‌به‌قدم</button>
+                </div>
+
+                <!-- LAN Setup Pane -->
+                <div id="lanPaneSetup" class="lan-pane">
+                  <div class="setting-row">
+                    <div>
+                      <strong data-i18n="lanToggleTitle">اشتراک‌گذاری VPN با دستگاه‌های شبکه خانگی</strong>
+                      <p class="muted small-label" data-i18n="lanToggleSub">پروکسی Xray را روی 0.0.0.0 باز می‌کند تا گوشی‌ها، کنسول بازی و تلویزیون بدون نصب اپ وصل شوند.</p>
+                    </div>
+                    <input type="checkbox" id="settingLanShare" class="toggle-check" />
+                  </div>
+
+                  <div class="lan-toolbar">
+                    <span class="chip chip-cyan" data-i18n="lanPortsNote">پورت HTTP (پیشنهادی): 10809 · پورت SOCKS5: 10808</span>
+                    <div class="header-actions">
+                      <button id="lanRefreshIpsBtn" type="button" class="btn btn-outline btn-sm" data-i18n="lanRefreshIps">بروزرسانی IP</button>
+                      <button id="lanFirewallBtn" type="button" class="btn btn-tonal btn-sm" data-i18n="lanFirewallBtn">باز کردن پورت در فایروال ویندوز</button>
+                    </div>
+                  </div>
+
+                  <div id="lanClientsSection" class="lan-clients-box hidden">
+                    <div class="lan-clients-head">
+                      <strong data-i18n="lanClientsTitle">دستگاه‌های متصل و میزان مصرف</strong>
+                      <span id="lanClientsCountBadge" class="chip chip-cyan">0</span>
+                    </div>
+                    <div id="lanTotalStrip" class="lan-total-strip hidden">
+                      <div class="lan-total-top">
+                        <span class="muted small-label" data-i18n="lanTotalShared">مجموع مصرف اشتراک‌گذاری‌شده</span>
+                        <button id="lanResetStatsBtn" type="button" class="btn btn-outline btn-sm" data-i18n="lanResetStats">صفر کردن آمار</button>
+                      </div>
+                      <div class="lan-total-nums">
+                        <span id="lanTotalDown" class="lan-stat-down">↓ 0 B</span>
+                        <span id="lanTotalUp" class="lan-stat-up">↑ 0 B</span>
+                      </div>
+                    </div>
+                    <div id="lanClientsList" class="lan-clients-list"></div>
+                  </div>
+
+                  <div id="lanIpList" class="lan-ip-list"></div>
+                  <p class="muted small-label" style="margin: 6px 0 0;" data-i18n="lanSafetyNote">نکته امنیتی: فقط روی Wi-Fi خانگی یا هات‌اسپات شخصی خودتان روشن کنید و در شبکه‌های عمومی خاموش نگه دارید.</p>
+                </div>
+
+                <!-- LAN Step-by-Step Guide Pane -->
+                <div id="lanPaneGuide" class="lan-pane hidden">
+                  <div id="lanGuideList" class="lan-guide-list"></div>
+                </div>
+              </div>
+            </details>
+
+            <!-- Accordion 3: Advanced Xray Core -->
+            <details class="card glass-card settings-accordion" data-acc="core">
+              <summary class="accordion-summary">
+                <div class="acc-head-info">
+                  <strong data-i18n="accCoreTitle">تنظیمات پیشرفته هسته Xray</strong>
+                  <span class="muted small-label" data-i18n="accCoreSub">TLS Fragment و چندمسیره‌سازی Mux</span>
+                </div>
+                <span class="acc-chevron" aria-hidden="true">⌄</span>
+              </summary>
+              <div class="accordion-body">
+                <div class="setting-row">
+                  <div>
+                    <strong data-i18n="setFragment">فعال‌سازی Fragment (TLS)</strong>
+                    <p class="muted small-label" data-i18n="setFragmentSub">تکه‌تکه کردن بسته اولیه TLS (برای کانفیگ‌های غیر REALITY)</p>
+                  </div>
+                  <input type="checkbox" id="settingFragment" class="toggle-check" />
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <strong data-i18n="setMux">چندمسیره‌سازی Mux</strong>
+                    <p class="muted small-label" data-i18n="setMuxSub">برای REALITY Vision، gRPC، XHTTP، Hysteria2 و WireGuard خودکار غیرفعال می‌ماند</p>
+                  </div>
+                  <input type="checkbox" id="settingMux" class="toggle-check" />
+                </div>
+              </div>
+            </details>
+
+            <!-- Accordion 4: Language, Appearance & Windows Behavior -->
+            <details class="card glass-card settings-accordion" data-acc="ui">
+              <summary class="accordion-summary">
+                <div class="acc-head-info">
+                  <strong data-i18n="accUiTitle">زبان، ظاهر و رفتار در ویندوز</strong>
+                  <span class="muted small-label" data-i18n="accUiSub">فارسی / English / Русский، تم، اجرای خودکار و بروزرسانی</span>
+                </div>
+                <span class="acc-chevron" aria-hidden="true">⌄</span>
+              </summary>
+              <div class="accordion-body">
+                <div class="setting-row">
+                  <div>
+                    <strong data-i18n="setLanguage">زبان برنامه (Language)</strong>
+                    <p class="muted small-label" data-i18n="setLanguageSub">تغییر فوری زبان بین فارسی، انگلیسی و روسی</p>
+                  </div>
+                  <div class="theme-pills">
+                    <button class="filter-chip active" data-lang-choice="fa" type="button">فارسی</button>
+                    <button class="filter-chip" data-lang-choice="en" type="button">English</button>
+                    <button class="filter-chip" data-lang-choice="ru" type="button">Русский</button>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <strong data-i18n="setTheme">تم برنامه</strong>
+                    <p class="muted small-label" data-i18n="setThemeSub">تغییر حالت تاریک و روشن</p>
+                  </div>
+                  <div class="theme-pills">
+                    <button class="filter-chip" data-theme-choice="dark" type="button" data-i18n="themeDark">تاریک</button>
+                    <button class="filter-chip" data-theme-choice="light" type="button" data-i18n="themeLight">روشن</button>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <strong data-i18n="setStartup">اجرای خودکار هنگام روشن شدن ویندوز</strong>
+                    <p class="muted small-label" data-i18n="setStartupSub">ZarVPN همراه با ویندوز اجرا شود</p>
+                  </div>
+                  <input type="checkbox" id="settingLaunchStartup" class="toggle-check" />
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <strong data-i18n="setMinTray">کوچک‌سازی به کنار ساعت (System Tray) هنگام بستن پنجره</strong>
+                    <p class="muted small-label" data-i18n="setMinTraySub">با زدن دکمه بستن پنجره، اتصال VPN قطع نشود</p>
+                  </div>
+                  <input type="checkbox" id="settingMinTray" class="toggle-check" />
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <strong data-i18n="setCheckUpdates">بررسی نسخه جدید (GitHub Releases)</strong>
+                    <p class="muted small-label" data-i18n="setCheckUpdatesSub">بررسی انتشار نسخه جدیدتر ZarVPN برای ویندوز</p>
+                  </div>
+                  <button id="checkUpdatesBtn" type="button" class="btn btn-outline btn-sm" data-i18n="checkUpdatesBtn">بررسی بروزرسانی</button>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Manual Add Modal -->
+  <dialog id="manualImportDialog" class="modal-dialog">
+    <form method="dialog" class="modal-box">
+      <h3 data-i18n="manualModalTitle">افزودن دستی اشتراک یا کانفیگ</h3>
+      <p class="muted small-label" data-i18n="manualModalDesc">لینک اشتراک (https://...) یا کانفیگ VLESS / VMess / Trojan / Hysteria2 / WireGuard / Shadowsocks / SOCKS / Xray JSON را وارد کنید.</p>
+      <textarea id="manualLinkInput" class="text-area" dir="ltr" rows="5" placeholder="https://... / vless://... / hy2://... / wireguard://..."></textarea>
+      <input id="manualNameInput" type="text" class="text-input" placeholder="Custom name (optional)" />
+      <div class="modal-actions">
+        <button id="manualConfirmBtn" type="button" class="btn btn-primary btn-sm" data-i18n="manualAddBtn">افزودن</button>
+        <button type="submit" class="btn btn-outline btn-sm" data-i18n="cancelBtn">انصراف</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Rename Subscription Modal -->
+  <dialog id="renameSubDialog" class="modal-dialog">
+    <form method="dialog" class="modal-box">
+      <h3 data-i18n="renameModalTitle">تغییر نام اشتراک</h3>
+      <input id="renameSubInput" type="text" class="text-input" />
+      <div class="modal-actions">
+        <button id="renameConfirmBtn" type="button" class="btn btn-primary btn-sm" data-i18n="saveBtn">ذخیره</button>
+        <button type="submit" class="btn btn-outline btn-sm" data-i18n="cancelBtn">انصراف</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Config Editor Modal (V2Box-style) -->
+  <dialog id="configEditorDialog" class="modal-dialog modal-dialog-lg">
+    <form method="dialog" class="modal-box config-editor-box">
+      <div class="editor-head">
+        <div>
+          <h3 data-i18n="cfgEditTitle">ویرایش کانفیگ</h3>
+          <p class="muted small-label" data-i18n="cfgEditSub">ویرایش کامل پارامترهای اتصال و هسته Xray</p>
+        </div>
+        <span id="cfgEditProtoBadge" class="chip chip-cyan">VLESS</span>
+      </div>
+
+      <div class="editor-scroll">
+        <div class="editor-section">
+          <div class="editor-section-title">مشخصات اصلی سرور</div>
+          <label class="field-group">
+            <span>ملاحظات (نام نمایشی)</span>
+            <input id="cfgName" type="text" class="text-input" />
+          </label>
+
+          <div id="cfgJsonSection" class="hidden">
+            <label class="field-group">
+              <span>ساختار خام Xray Outbound JSON</span>
+              <textarea id="cfgRawJson" class="text-area mono-input" dir="ltr" rows="10"></textarea>
+            </label>
+          </div>
+
+          <div id="cfgStandardSection">
+            <div class="editor-grid-2">
+              <label class="field-group">
+                <span>نشانی (Address)</span>
+                <input id="cfgAddress" type="text" class="text-input" dir="ltr" />
+              </label>
+              <label class="field-group">
+                <span>پورت (Port)</span>
+                <input id="cfgPort" type="number" min="1" max="65535" class="text-input" dir="ltr" />
+              </label>
+            </div>
+
+            <label id="cfgUsernameWrap" class="field-group hidden">
+              <span>نام کاربری (Username)</span>
+              <input id="cfgUsername" type="text" class="text-input" dir="ltr" />
+            </label>
+
+            <label class="field-group">
+              <span id="cfgUuidLabel">شناسه (UUID)</span>
+              <input id="cfgUuid" type="text" class="text-input" dir="ltr" />
+            </label>
+
+            <div id="cfgVlessAuthWrap" class="editor-grid-2 hidden">
+              <label class="field-group">
+                <span>جریان (Flow)</span>
+                <select id="cfgFlow" class="select-input" dir="ltr">
+                  <option value="">--- (بدون جریان)</option>
+                  <option value="xtls-rprx-vision">xtls-rprx-vision</option>
+                  <option value="xtls-rprx-vision-udp443">xtls-rprx-vision-udp443</option>
+                </select>
+              </label>
+              <label class="field-group">
+                <span>رمزنگاری (Encryption)</span>
+                <input id="cfgEncryption" type="text" class="text-input" dir="ltr" placeholder="none" />
+              </label>
+            </div>
+
+            <div id="cfgVmessAuthWrap" class="editor-grid-2 hidden">
+              <label class="field-group">
+                <span>AlterId</span>
+                <input id="cfgAlterId" type="number" min="0" class="text-input" dir="ltr" />
+              </label>
+              <label class="field-group">
+                <span>رمزنگاری (Security)</span>
+                <select id="cfgVmessSec" class="select-input" dir="ltr">
+                  <option value="auto">auto</option>
+                  <option value="aes-128-gcm">aes-128-gcm</option>
+                  <option value="chacha20-poly1305">chacha20-poly1305</option>
+                  <option value="none">none</option>
+                  <option value="zero">zero</option>
+                </select>
+              </label>
+            </div>
+
+            <label id="cfgSsMethodWrap" class="field-group hidden">
+              <span>روش رمزنگاری (Method)</span>
+              <select id="cfgSsMethod" class="select-input" dir="ltr">
+                <option value="chacha20-ietf-poly1305">chacha20-ietf-poly1305</option>
+                <option value="aes-256-gcm">aes-256-gcm</option>
+                <option value="aes-128-gcm">aes-128-gcm</option>
+                <option value="2022-blake3-aes-128-gcm">2022-blake3-aes-128-gcm</option>
+                <option value="2022-blake3-aes-256-gcm">2022-blake3-aes-256-gcm</option>
+                <option value="2022-blake3-chacha20-poly1305">2022-blake3-chacha20-poly1305</option>
+                <option value="none">none</option>
+              </select>
+            </label>
+
+            <div id="cfgHy2Wrap" class="hidden">
+              <div class="editor-grid-2">
+                <label class="field-group">
+                  <span>Obfs</span>
+                  <select id="cfgHy2Obfs" class="select-input" dir="ltr">
+                    <option value="">--- (خاموش)</option>
+                    <option value="salamander">salamander</option>
+                  </select>
+                </label>
+                <label class="field-group">
+                  <span>رمز Salamander</span>
+                  <input id="cfgHy2ObfsPass" type="text" class="text-input" dir="ltr" />
+                </label>
+              </div>
+              <label class="field-group">
+                <span>Pin SHA256 (اختیاری)</span>
+                <input id="cfgHy2Pin" type="text" class="text-input" dir="ltr" />
+              </label>
+            </div>
+
+            <div id="cfgWgWrap" class="hidden">
+              <label class="field-group">
+                <span>کلید عمومی سرور (Peer Public Key)</span>
+                <input id="cfgWgPub" type="text" class="text-input" dir="ltr" />
+              </label>
+              <label class="field-group">
+                <span>Pre-Shared Key (اختیاری)</span>
+                <input id="cfgWgPsk" type="text" class="text-input" dir="ltr" />
+              </label>
+              <div class="editor-grid-2">
+                <label class="field-group">
+                  <span>آدرس محلی (Local Address)</span>
+                  <input id="cfgWgAddr" type="text" class="text-input" dir="ltr" placeholder="172.16.0.2/32" />
+                </label>
+                <label class="field-group">
+                  <span>Reserved</span>
+                  <input id="cfgWgReserved" type="text" class="text-input" dir="ltr" placeholder="1,2,3" />
+                </label>
+              </div>
+              <div class="editor-grid-2">
+                <label class="field-group">
+                  <span>MTU</span>
+                  <input id="cfgWgMtu" type="number" class="text-input" dir="ltr" />
+                </label>
+                <label class="field-group">
+                  <span>KeepAlive</span>
+                  <input id="cfgWgKeepAlive" type="number" class="text-input" dir="ltr" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="cfgTransportSection" class="editor-section">
+          <div class="editor-section-title">انتقال (Transport)</div>
+          <div class="editor-grid-2">
+            <label class="field-group">
+              <span>شبکه (Network)</span>
+              <select id="cfgNetwork" class="select-input" dir="ltr">
+                <option value="tcp">tcp</option>
+                <option value="ws">ws</option>
+                <option value="grpc">grpc</option>
+                <option value="httpupgrade">httpupgrade</option>
+                <option value="xhttp">xhttp</option>
+                <option value="h2">h2</option>
+                <option value="kcp">kcp</option>
+              </select>
+            </label>
+            <label id="cfgHeaderTypeWrap" class="field-group">
+              <span>نوع header</span>
+              <select id="cfgHeaderType" class="select-input" dir="ltr">
+                <option value="none">---</option>
+                <option value="http">http</option>
+                <option value="srtp">srtp</option>
+                <option value="utp">utp</option>
+                <option value="wechat-video">wechat-video</option>
+                <option value="dtls">dtls</option>
+                <option value="wireguard">wireguard</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="editor-grid-2">
+            <label id="cfgHostWrap" class="field-group">
+              <span id="cfgHostLabel">ws host</span>
+              <input id="cfgHost" type="text" class="text-input" dir="ltr" />
+            </label>
+            <label id="cfgPathWrap" class="field-group">
+              <span id="cfgPathLabel">ws path</span>
+              <input id="cfgPath" type="text" class="text-input" dir="ltr" placeholder="/" />
+            </label>
+          </div>
+
+          <div id="cfgGrpcWrap" class="editor-grid-2 hidden">
+            <label class="field-group">
+              <span>Service Name</span>
+              <input id="cfgServiceName" type="text" class="text-input" dir="ltr" />
+            </label>
+            <label class="field-group">
+              <span>حالت gRPC</span>
+              <select id="cfgGrpcMode" class="select-input" dir="ltr">
+                <option value="gun">gun</option>
+                <option value="multi">multi</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="cfgXhttpWrap" class="hidden">
+            <label class="field-group">
+              <span>xhttp mode</span>
+              <select id="cfgXhttpMode" class="select-input" dir="ltr">
+                <option value="auto">auto</option>
+                <option value="packet-up">packet-up</option>
+                <option value="stream-up">stream-up</option>
+                <option value="stream-one">stream-one</option>
+              </select>
+            </label>
+            <label class="field-group">
+              <span>xhttp extra JSON (اختیاری)</span>
+              <textarea id="cfgXhttpExtra" class="text-area mono-input" dir="ltr" rows="2"></textarea>
+            </label>
+          </div>
+
+          <label class="field-group">
+            <span>finalMask raw JSON (اختیاری · { FinalMaskObject })</span>
+            <textarea id="cfgFinalMask" class="text-area mono-input" dir="ltr" rows="2" placeholder='{"tcp": []}'></textarea>
+          </label>
+        </div>
+
+        <div id="cfgSecuritySection" class="editor-section">
+          <div class="editor-section-title">امنیت و TLS</div>
+          <div class="editor-grid-2">
+            <label id="cfgSecSelectWrap" class="field-group">
+              <span>TLS / امنیت</span>
+              <select id="cfgSecurity" class="select-input" dir="ltr">
+                <option value="none">--- (خاموش)</option>
+                <option value="tls">tls</option>
+                <option value="reality">reality</option>
+              </select>
+            </label>
+            <label id="cfgFpWrap" class="field-group">
+              <span>Fingerprint (uTLS)</span>
+              <select id="cfgFingerprint" class="select-input" dir="ltr">
+                <option value="">---</option>
+                <option value="chrome">chrome</option>
+                <option value="firefox">firefox</option>
+                <option value="safari">safari</option>
+                <option value="ios">ios</option>
+                <option value="android">android</option>
+                <option value="edge">edge</option>
+                <option value="random">random</option>
+                <option value="randomized">randomized</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="cfgTlsFieldsWrap" class="editor-grid-2">
+            <label class="field-group">
+              <span>SNI (Server Name)</span>
+              <input id="cfgSni" type="text" class="text-input" dir="ltr" />
+            </label>
+            <label id="cfgAlpnWrap" class="field-group">
+              <span>ALPN</span>
+              <input id="cfgAlpn" type="text" class="text-input" dir="ltr" placeholder="h2,http/1.1" />
+            </label>
+          </div>
+
+          <label id="cfgEchWrap" class="field-group hidden">
+            <span>ECH Config List (اختیاری)</span>
+            <input id="cfgEch" type="text" class="text-input" dir="ltr" />
+          </label>
+
+          <div id="cfgRealityWrap" class="hidden">
+            <label class="field-group">
+              <span>Public Key (pbk)</span>
+              <input id="cfgRealityPbk" type="text" class="text-input" dir="ltr" />
+            </label>
+            <div class="editor-grid-2">
+              <label class="field-group">
+                <span>Short ID (sid)</span>
+                <input id="cfgRealitySid" type="text" class="text-input" dir="ltr" />
+              </label>
+              <label class="field-group">
+                <span>SpiderX (spx)</span>
+                <input id="cfgRealitySpx" type="text" class="text-input" dir="ltr" placeholder="/" />
+              </label>
+            </div>
+          </div>
+
+          <div id="cfgFragmentRow" class="setting-row" style="padding: 6px 0 0;">
+            <div>
+              <strong>Fragment</strong>
+              <p class="muted small-label">تکه‌تکه کردن بسته اولیه TLS برای همین کانفیگ</p>
+            </div>
+            <input type="checkbox" id="cfgFragmentToggle" class="toggle-check" />
+          </div>
+        </div>
+
+        <div id="cfgEditorError" class="editor-error hidden"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="cfgSaveBtn" type="button" class="btn btn-primary btn-sm" data-i18n="cfgSaveBtn">ذخیره تغییرات</button>
+        <button type="submit" class="btn btn-outline btn-sm" data-i18n="cancelBtn">انصراف</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Quick Share Config / Subscription (QR + Copy Link) Modal -->
+  <dialog id="shareConfigDialog" class="modal-dialog">
+    <form method="dialog" class="modal-box share-qr-box">
+      <div class="editor-head">
+        <div>
+          <h3 id="shareDialogTitle">اشتراک‌گذاری کانفیگ</h3>
+          <p id="shareCfgSubName" class="muted small-label"></p>
+        </div>
+        <span id="shareCfgProtoBadge" class="chip chip-cyan">VLESS</span>
+      </div>
+      <div id="shareQrContainer" class="qr-frame"></div>
+      <p id="shareDialogDesc" class="muted small-label" style="text-align: center; margin: 0;">این کد QR و لینک شامل آخرین تغییرات ذخیره‌شده کانفیگ است و می‌توانید آن را با گوشی اسکن کنید.</p>
+      <textarea id="shareCfgUriBox" class="text-area mono-input" dir="ltr" rows="3" readonly></textarea>
+      <div class="modal-actions">
+        <button id="shareCopyUriBtn" type="button" class="btn btn-primary btn-sm" data-i18n="copyLinkBtn">کپی لینک</button>
+        <button type="submit" class="btn btn-outline btn-sm" data-i18n="closeBtn">بستن</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Low Quota / Near Expiry Reminder Popup -->
+  <dialog id="quotaAlertDialog" class="modal-dialog">
+    <form method="dialog" class="modal-box quota-alert-box">
+      <div class="alert-popup-head">
+        <span class="alert-warn-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="22" height="22">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </span>
+        <div>
+          <h3 data-i18n="quotaTitle">یادآوری پایان اشتراک</h3>
+          <p id="quotaAlertSubTitle" class="muted small-label"></p>
+        </div>
+      </div>
+      <div id="quotaAlertReasons" class="quota-alert-reasons"></div>
+      <p class="quota-alert-note" data-i18n="quotaNote">برای تمدید اشتراک، لطفاً به کسی که اشتراک را از او خریداری کرده‌اید مراجعه کنید.</p>
+      <div class="modal-actions">
+        <button id="quotaAlertRemindLaterBtn" type="button" class="btn btn-primary btn-sm" data-i18n="quotaLater">بعداً یادآوری کن</button>
+        <button id="quotaAlertDontShowBtn" type="button" class="btn btn-outline btn-sm" data-i18n="quotaNever">متوجه شدم، دوباره نشان نده</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- GitHub Release Update Notifier Popup -->
+  <dialog id="updateAlertDialog" class="modal-dialog">
+    <form method="dialog" class="modal-box quota-alert-box">
+      <div class="alert-popup-head">
+        <span class="alert-update-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="22" height="22">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </span>
+        <div>
+          <h3 id="updateAlertTitle">نسخه جدید ZarVPN منتشر شد</h3>
+          <p id="updateAlertVersionSub" class="muted small-label"></p>
+        </div>
+      </div>
+      <p id="updateAlertBody" class="quota-alert-note"></p>
+      <div class="modal-actions">
+        <button id="updateDownloadBtn" type="button" class="btn btn-primary btn-sm" data-i18n="updateDownload">دانلود نسخه جدید</button>
+        <button id="updateLaterBtn" type="submit" class="btn btn-outline btn-sm" data-i18n="updateLater">فعلاً نه</button>
+        <button id="updateIgnoreBtn" type="button" class="btn btn-outline btn-sm" data-i18n="updateIgnore">نادیده گرفتن این نسخه</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

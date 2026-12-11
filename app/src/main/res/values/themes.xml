@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ZarVPN" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#070918</item>
+        <item name="android:navigationBarColor">#10152B</item>
+        <item name="android:windowBackground">#070918</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+
+    <style name="Theme.ZarVPN.Scanner" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>

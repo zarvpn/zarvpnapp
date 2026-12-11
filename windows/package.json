@@ -1,0 +1,85 @@
+{
+  "name": "zarvpn-windows",
+  "version": "1.0.0",
+  "description": "ZarVPN — کلاینت امن و پرسرعت Xray برای ویندوز (System Proxy + TUN)",
+  "main": "src/main.js",
+  "author": "ZarVPN",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/verify_windows_core.js",
+    "build:win": "electron-builder --win nsis portable --x64 --ia32"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.zarvpn.windows",
+    "productName": "ZarVPN",
+    "copyright": "Copyright © ZarVPN",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/bin/${arch}",
+        "to": "bin",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "resources/bin/shared",
+        "to": "bin",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        }
+      ],
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ZarVPN",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "artifactName": "ZarVPN-Windows-v${version}-Setup-${arch}.exe"
+    },
+    "portable": {
+      "artifactName": "ZarVPN-Windows-v${version}-Portable-${arch}.exe"
+    }
+  },
+  "dependencies": {
+    "qrcode-generator": "^2.0.4"
+  }
+}
