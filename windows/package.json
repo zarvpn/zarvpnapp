@@ -1,6 +1,6 @@
 {
   "name": "zarvpn-windows",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "ZarVPN — کلاینت امن و پرسرعت Xray برای ویندوز (System Proxy + TUN)",
   "main": "src/main.js",
   "author": "ZarVPN",
